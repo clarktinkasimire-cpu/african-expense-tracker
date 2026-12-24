@@ -1,0 +1,20 @@
+@import "tailwindcss" source(none);
+@source "../templates";
+@source "../static/js";
+
+@layer components {
+  .card { @apply rounded-xl border border-stone-200 bg-white p-4 shadow-sm; }
+  .label { @apply block text-xs font-medium text-stone-600; }
+  .field { @apply rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900; }
+  .btn { @apply cursor-pointer rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50; }
+  .chip { @apply cursor-pointer rounded-full border border-stone-300 px-3 py-1 text-left text-xs hover:bg-stone-100 disabled:opacity-40; }
+  .stat { @apply mt-1 text-xl font-bold tabular-nums; }
+  .cell { @apply px-2 py-2; }
+  .nav { @apply rounded-md px-2 py-1 sm:px-3 whitespace-nowrap hover:bg-emerald-800; }
+  .nav-on { @apply bg-emerald-700; }
+  .authform p { @apply mb-3 text-sm; }
+  .authform label { @apply block font-medium; }
+  .authform input, .authform select { @apply mt-1 w-full rounded-lg border border-stone-300 px-3 py-2; }
+  .authform .helptext, .authform ul { @apply mt-1 block text-xs text-stone-500; }
+  .authform .errorlist { @apply text-red-700; }
+}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Accounts and settings{% endblock %}
+{% block content %}
+<h1 class="mb-4 text-2xl font-bold">Accounts &amp; settings</h1>
+<form id="profile" class="card mb-4 grid gap-3 sm:grid-cols-4 sm:items-end">
+  <label class="label">Phone (E.164)<input name="phone_number" class="field w-full" placeholder="+255712345678"></label>
+  <label class="label">Currency<select name="default_currency" class="field w-full">{% for c in currencies %}<option>{{ c }}</option>{% endfor %}</select></label>
+  <label class="label">Monthly budget<input name="monthly_budget" type="number" step="0.01" min="0" class="field w-full"></label>
+  <button class="btn">Save profile</button>
+</form>
+<div class="grid gap-4 lg:grid-cols-2">
+  <section class="card">
+    <h2 class="mb-2 font-semibold">Accounts</h2>
+    <ul id="accounts" class="mb-4 divide-y"></ul>
+    <form id="accountForm" class="grid gap-2 sm:grid-cols-2">
+      <input type="hidden" name="id">
+      <label class="label">Name<input name="name" class="field w-full" maxlength="60" required></label>
+      <label class="label">Type<select name="account_type" class="field w-full"><option value="MOBILE_MONEY">Mobile money</option><option value="BANK">Bank</option><option value="CASH">Cash</option></select></label>
+      <label class="label">Currency<select name="currency" class="field w-full">{% for c in currencies %}<option>{{ c }}</option>{% endfor %}</select></label>
+      <label class="label">Phone or account ref<input name="phone_or_account_ref" class="field w-full" maxlength="40"></label>
+      <label class="label">Current balance<input name="current_balance" type="number" step="0.01" value="0" class="field w-full"></label>
+      <div class="flex items-end gap-2"><button class="btn">Save account</button><button type="reset" class="chip">Clear</button></div>
+    </form>
+  </section>
+  <section class="card">
+    <h2 class="mb-2 font-semibold">Categories</h2>
+    <ul id="categories" class="mb-4 divide-y"></ul>
+    <form id="categoryForm" class="grid gap-2 sm:grid-cols-3">
+      <input type="hidden" name="id">
+      <label class="label">Name<input name="name" class="field w-full" maxlength="60" required></label>
+      <label class="label">Icon<input name="icon" class="field w-full" maxlength="8" value="🏷️"></label>
+      <label class="label">Type<select name="type" class="field w-full"><option>EXPENSE</option><option>INCOME</option><option>TRANSFER</option><option>FEE</option></select></label>
+      <div class="flex gap-2 sm:col-span-3"><button class="btn">Save category</button><button type="reset" class="chip">Clear</button></div>
+    </form>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/settings.js' %}"></script>{% endblock %}

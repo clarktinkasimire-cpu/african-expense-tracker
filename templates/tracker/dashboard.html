@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+  <h1 class="text-2xl font-bold">Dashboard</h1>
+  <div class="flex gap-2">
+    <input id="month" type="month" class="field" aria-label="Month">
+    <select id="currency" class="field" aria-label="Currency">{% for c in currencies %}<option>{{ c }}</option>{% endfor %}</select>
+  </div>
+</div>
+
+<section class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+  <div class="card"><p class="label">Income</p><p id="income" class="stat text-emerald-700">–</p></div>
+  <div class="card"><p class="label">Actual spending</p><p id="spending" class="stat">–</p></div>
+  <div class="card"><p class="label">Mobile money &amp; bank fees</p><p id="fees" class="stat text-amber-700">–</p></div>
+  <div class="card"><p class="label">Net (income − spending − fees)</p><p id="net" class="stat">–</p></div>
+</section>
+<p id="transfers" class="mt-2 text-sm text-stone-600"></p>
+
+<section class="card mt-4">
+  <div class="flex flex-wrap justify-between gap-2">
+    <h2 class="font-semibold">This month's budget</h2><span id="budgetText" class="text-sm"></span>
+  </div>
+  <div class="mt-2 h-4 overflow-hidden rounded-full bg-stone-200" role="progressbar" id="progress">
+    <div id="bar" class="h-full w-0 bg-emerald-600"></div>
+  </div>
+  <p id="budgetNote" class="mt-2 text-sm text-stone-600"></p>
+</section>
+
+<div class="mt-4 grid gap-4 lg:grid-cols-2">
+  <section class="card">
+    <h2 class="mb-3 font-semibold">Spending by category</h2>
+    <div id="chart" class="space-y-3"></div>
+  </section>
+  <section class="card flex h-[28rem] flex-col">
+    <h2 class="font-semibold">AI assistant</h2>
+    <div id="chat" class="my-3 flex-1 space-y-2 overflow-y-auto" aria-live="polite"></div>
+    <div class="mb-2 flex flex-wrap gap-2">
+      <button class="chip">How much did I spend on mobile money fees and transport this month?</button>
+      <button class="chip">What are my top 3 spending categories over the last 30 days?</button>
+      <button class="chip">Am I on track to stay within my monthly budget?</button>
+    </div>
+    <form id="chatForm" class="flex gap-2">
+      <input id="question" class="field min-w-0 flex-1" placeholder="Ask about your money" maxlength="500" required>
+      <button class="btn">Ask</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/dashboard.js' %}"></script>{% endblock %}

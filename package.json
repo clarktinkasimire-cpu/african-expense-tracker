@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "scripts": { "build:css": "tailwindcss -i frontend/input.css -o static/css/app.css --minify" },
+  "devDependencies": { "@tailwindcss/cli": "^4", "tailwindcss": "^4" }
+}

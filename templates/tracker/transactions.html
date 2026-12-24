@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Transactions{% endblock %}
+{% block content %}
+<div class="mb-4 flex items-center justify-between">
+  <h1 class="text-2xl font-bold">Transactions</h1>
+  <button id="add" class="btn">Add transaction</button>
+</div>
+<form id="filters" class="card mb-4 grid gap-2 sm:grid-cols-5">
+  <label class="label">From<input type="date" name="start" class="field w-full"></label>
+  <label class="label">To<input type="date" name="end" class="field w-full"></label>
+  <label class="label">Account<select name="account" class="field w-full"></select></label>
+  <label class="label">Category<select name="category" class="field w-full"></select></label>
+  <label class="label">Search<input type="search" name="search" class="field w-full" placeholder="Merchant or reference"></label>
+</form>
+<div class="card overflow-x-auto">
+  <table class="w-full text-sm">
+    <thead><tr class="border-b text-left"><th class="cell hidden sm:table-cell">Date</th><th class="cell">Details</th><th class="cell hidden sm:table-cell">Category</th>
+      <th class="cell hidden sm:table-cell">Account</th><th class="cell text-right">Amount</th><th class="cell hidden text-right sm:table-cell">Fee</th><th class="cell"></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="mt-3 flex items-center justify-between text-sm">
+    <button id="prev" class="chip">Previous</button><span id="count"></span><button id="next" class="chip">Next</button>
+  </div>
+</div>
+
+<dialog id="dialog" class="m-auto w-[min(32rem,95vw)] rounded-xl p-5">
+  <form id="form" class="grid gap-3 sm:grid-cols-2">
+    <h2 id="formTitle" class="font-semibold sm:col-span-2"></h2>
+    <label class="label">Account<select name="account" class="field w-full" required></select></label>
+    <label class="label">Category<select name="category" class="field w-full"></select></label>
+    <label class="label">Direction<select name="transaction_type" class="field w-full">
+      <option value="DEBIT">Money out</option><option value="CREDIT">Money in</option></select></label>
+    <label class="label">Date and time<input type="datetime-local" name="timestamp" class="field w-full" required></label>
+    <label class="label">Amount<input type="number" name="amount" step="0.01" min="0.01" class="field w-full" required></label>
+    <label class="label">Fee<input type="number" name="fee_amount" step="0.01" min="0" value="0" class="field w-full"></label>
+    <label class="label">Merchant or person<input name="merchant_or_counterparty" maxlength="120" class="field w-full"></label>
+    <label class="label">Reference code<input name="reference_code" maxlength="64" class="field w-full"></label>
+    <p id="formError" class="text-sm text-red-700 sm:col-span-2"></p>
+    <div class="flex justify-end gap-2 sm:col-span-2">
+      <button type="button" id="cancel" class="chip">Cancel</button><button class="btn">Save</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/transactions.js' %}"></script>{% endblock %}

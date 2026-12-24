@@ -1,0 +1,35 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Pesa Tracker{% endblock %} · Pesa Tracker</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body data-tz="{{ TIME_ZONE }}" class="min-h-screen bg-stone-100 text-stone-900">
+  {% if user.is_authenticated %}
+  <header class="bg-emerald-900 text-white">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
+      <span class="text-lg font-bold">Pesa Tracker</span>
+      <nav class="order-last flex w-full gap-1 overflow-x-auto text-sm sm:order-none sm:w-auto">
+        {% with page=request.resolver_match.url_name %}
+        <a class="nav {% if page == 'dashboard' %}nav-on{% endif %}" href="{% url 'dashboard' %}">Dashboard</a>
+        <a class="nav {% if page == 'transactions' %}nav-on{% endif %}" href="{% url 'transactions' %}">Transactions</a>
+        <a class="nav {% if page == 'import' %}nav-on{% endif %}" href="{% url 'import' %}">Import</a>
+        <a class="nav {% if page == 'settings' %}nav-on{% endif %}" href="{% url 'settings' %}"><span class="hidden sm:inline">Accounts &amp; </span>Settings</a>
+        {% endwith %}
+      </nav>
+      <form method="post" action="{% url 'logout' %}" class="ml-auto">{% csrf_token %}
+        <button class="text-sm underline">Log out ({{ user.username }})</button>
+      </form>
+    </div>
+  </header>
+  {% endif %}
+  <main class="mx-auto max-w-6xl px-4 py-6">
+    <p id="notice" role="status" class="mb-4 hidden rounded-lg border px-4 py-3 text-sm"></p>
+    {% block content %}{% endblock %}
+  </main>
+  {% if user.is_authenticated %}<script src="{% static 'js/api.js' %}"></script>{% endif %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

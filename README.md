@@ -1,6 +1,13 @@
+
 # Pesa Tracker: African Personal Expense Tracker
 
 Django + Django REST Framework + PostgreSQL, with a Tailwind CSS and vanilla JavaScript frontend.
+## Screenshots
+![Dashboard](screenshots/dashboard.png)
+![SMS import preview](screenshots/import.png)
+
+**Built by** Clark Patrick Tinkasimire, Diploma in Computer Science Engineering, CT University.
+
 
 ## Setup
 
